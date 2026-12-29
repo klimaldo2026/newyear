@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6f3">
+<title>Quest — доступ</title>
+<style>
+:root{--bg:#f5f6f3;--ink:#171b18;--muted:#858c85;--line:#e6e9e4;--green:#263b2d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,420px)}
+.top{display:flex;justify-content:space-between;margin:0 3px 18px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.13em}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 55px #18251a0b}
+.eyebrow{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:33px;letter-spacing:-.055em;line-height:1.1;margin:13px 0 9px}
+.sub{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 28px}
+label{display:block;font-size:11px;font-weight:700;color:#656d65;margin-bottom:9px;letter-spacing:.08em}
+input{width:100%;height:58px;border:1px solid var(--line);border-radius:13px;background:#fafbf9;padding:0 16px;font:600 21px ui-monospace,monospace;letter-spacing:.3em;outline:none}
+input:focus{border-color:#839785;box-shadow:0 0 0 4px #83978520}
+.submit{width:100%;height:54px;margin-top:13px;border:0;border-radius:13px;background:var(--green);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.submit:hover{background:#344d3a}
+.foot{text-align:center;color:#a0a69e;font-size:11px;margin-top:18px}
+.overlay{position:fixed;inset:0;background:rgba(19,25,20,.42);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:22px;z-index:5}
+.overlay.open{display:flex;animation:fade .18s ease}
+.modal{position:relative;width:min(100%,390px);max-height:min(85vh,680px);overflow:auto;background:#fff;border:1px solid #e9ece7;border-radius:22px;padding:29px;box-shadow:0 25px 90px #0002;animation:rise .22s ease}
+.close{position:absolute;right:18px;top:17px;width:32px;height:32px;border:0;border-radius:50%;background:#f2f4f0;color:#596158;font-size:20px;line-height:1;cursor:pointer}
+.status{display:inline-flex;padding:7px 10px;border-radius:30px;background:#f5e9e6;color:#925347;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.status.ok{background:#edf3ed;color:#426347}
+.modal h2{font-size:24px;letter-spacing:-.045em;line-height:1.15;margin:17px 35px 9px 0}
+.modal p{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 17px}
+ul{padding:0;margin:0;list-style:none;display:grid;gap:8px}
+li{padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;display:flex;gap:10px;align-items:center}
+li:before{content:"";width:7px;height:7px;border-radius:2px;background:#849a82;flex:0 0 auto}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:420px){.card{padding:27px 23px}.modal{padding:25px 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span>QUEST / ACCESS</span><span>01 — 01</span></div>
+ <section class="card">
+  <div class="eyebrow">Следующий этап</div>
+  <h1>Открой подсказку</h1>
+  <p class="sub">Введи код, который получил на предыдущем этапе.</p>
+  <form id="form">
+   <label for="code">КОД ДОСТУПА</label>
+   <input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••">
+   <button class="submit" type="submit">Проверить код ↗</button>
+  </form>
+ </section>
+ <div class="foot">QUEST ACCESS · PRIVATE CLUE</div>
+</main>
+
+<!-- Меню №2: появляется только при неправильном коде -->
+<div class="overlay" id="wrongOverlay" role="dialog" aria-modal="true" aria-labelledby="wrongTitle">
+ <section class="modal">
+  <button class="close" data-close="wrongOverlay" aria-label="Закрыть">×</button>
+  <div class="status">Доступ не получен</div>
+  <h2 id="wrongTitle"></h2>
+  <p>Попробуй ещё раз. У тебя получится… наверное.</p>
+ </section>
+</div>
+
+<!-- Меню №3: появляется только при правильном коде -->
+<div class="overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+ <section class="modal">
+  <button class="close" data-close="successOverlay" aria-label="Закрыть">×</button>
+  <div class="status ok">✓ Подсказка открыта</div>
+  <h2 id="successTitle">Собери оливье</h2>
+  <p>Отлично! Теперь собери оливье из карточек, следуя этому списку:</p>
+  <ul>
+   <li>Картофель</li>
+   <li>Яйца</li>
+   <li>Варёная колбаса</li>
+   <li>Солёные огурцы</li>
+   <li>Зелёный горошек</li>
+   <li>Майонез</li>
+  </ul>
+ </section>
+</div>
+
+<script>
+(() => {
+ const ACCESS_CODE = "4936";
+ const replies = [
+  "Неправильно, видимо ты сегодня без подарка.",
+  "Опять, будь внимательней.",
+  "Введи уже верный код.",
+  "Наверно, ты ответишь правильно только тогда, когда свиньи в космос улетят.",
+  "Я промолчу."
+ ];
+ let attempts = 0;
+ const form = document.getElementById("form");
+ const input = document.getElementById("code");
+
+ function openMenu(id) {
+  document.getElementById(id).classList.add("open");
+  const closeButton = document.querySelector(`#${id} .close`);
+  if (closeButton) closeButton.focus();
+ }
+ function closeMenu(id) {
+  document.getElementById(id).classList.remove("open");
+  input.focus();
+ }
+
+ form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (input.value.trim() === ACCESS_CODE) {
+   openMenu("successOverlay");
+  } else {
+   const reply = replies[Math.min(attempts, replies.length - 1)];
+   attempts++;
+   document.getElementById("wrongTitle").textContent = reply;
+   openMenu("wrongOverlay");
+  }
+ });
+
+ document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => closeMenu(button.dataset.close));
+ });
+ document.querySelectorAll(".overlay").forEach(overlay => {
+  overlay.addEventListener("click", event => {
+   if (event.target === overlay) closeMenu(overlay.id);
+  });
+ });
+ document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+   document.querySelectorAll(".overlay.open").forEach(overlay => closeMenu(overlay.id));
+  }
+ });
+})();
+</script>
+</body>
+</html>
